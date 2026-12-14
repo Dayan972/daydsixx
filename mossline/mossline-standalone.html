@@ -587,7 +587,7 @@ ELEV 842 M</pre>
     // floating rocks fly past
     const fp = seg(sp, .02, .2), fe = fp * fp;
     rocks.forEach(r => {
-      r.el.style.transform = `translate3d(${r.x * fp * 70 + sx * -24 * r.d}vw,${r.y * fp * 60 + sy * -16 * r.d}vh,0) scale(${1 + fe * 1.6 * r.d})`;
+      r.el.style.transform = `translate3d(calc(${r.x * fp * 70}vw + ${sx * -24 * r.d}px),calc(${r.y * fp * 60}vh + ${sy * -16 * r.d}px),0) scale(${1 + fe * 1.6 * r.d})`;
       r.el.style.filter = blur(fe * 5 * r.d);
       vis(r.el, fp < 1);
     });
